@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Post;
 use App\Models\Category;
+use App\Models\Post;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class PostController extends Controller
 {
@@ -14,8 +16,9 @@ class PostController extends Controller
     public function index()
     {
         $categories = Category::get();
-        $posts = Post::orderBy("created_at","desc")->paginate(10);
-        return view('dashboard', compact('categories','posts'));
+        $posts = Post::orderBy('created_at', 'desc')->paginate(10);
+
+        return view('dashboard', compact('categories', 'posts'));
     }
 
     /**
@@ -23,7 +26,9 @@ class PostController extends Controller
      */
     public function create()
     {
-        //
+        $categories = Category::get();
+
+        return view('components.post.create', compact('categories'));
     }
 
     /**
@@ -31,7 +36,24 @@ class PostController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'category_id' => ['required', 'exists:categories,id'],
+            'content' => ['required', 'string', 'max:10000'],
+            'attachment' => ['required', 'image', 'mimes:jpg,png,jpeg,gif', 'max:2048'],
+            'published_at' => ['nullable', 'datetime'],
+        ]);
+        $image = $validated['attachment'];
+        unset($validated['attachment']);
+        // store image in public disk
+        $imagePath = Storage::disk('public')->putFile('post', $image);
+        $validated['image'] = $imagePath;
+        $validated['user_id'] = auth()->user()->id;
+        $validated['slug'] = Str::slug($validated['title']);
+        $validated['published_at'] = $validated['published_at'] ?? now();
+        Post::create($validated);
+
+        return redirect()->route('dashboard')->with('success', 'Post created successfully');
     }
 
     /**

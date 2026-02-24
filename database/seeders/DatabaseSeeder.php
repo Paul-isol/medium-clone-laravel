@@ -20,24 +20,24 @@ class DatabaseSeeder extends Seeder
             'email' => 'isolpaul@gmail.com',
         ]);
 
-    //     $categories = [
-    //         'Technology',
-    //         'Business',
-    //         'Entertainment',
-    //         'Health',
-    //         'Sports',
-    //         'Travel',
-    //         'Food',
-    //         'Fashion',
-    //         'Beauty',
-    //         'Lifestyle',
-    //     ];
-    //     foreach ($categories as $category) {
-    //         Category::create([
-    //             'name' => $category,
-    //         ]);
-    //     }
+        $categories = [
+            'Technology',
+            'Business',
+            'Entertainment',
+            'Health',
+            'Sports',
+            'Travel',
+            'Food',
+            'Fashion',
+            'Beauty',
+            'Lifestyle',
+        ];
+        foreach ($categories as $category) {
+            Category::create([
+                'name' => $category,
+            ]);
+        }
 
-    //     Post::factory(100)->create();
+        Post::factory(100)->create();
     }
 }

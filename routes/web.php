@@ -7,8 +7,10 @@ Route::get('/', function () {
     return view('welcome');
 })->name('home');
 
-Route::get('dashboard', [PostController::class, 'index'])
-    ->middleware(['auth', 'verified'])
-    ->name('dashboard');
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('dashboard', [PostController::class, 'index'])->name('dashboard');
+    Route::get('posts/create', [PostController::class, 'create'])->name('post.create');
+    Route::post('posts/store', [PostController::class, 'store'])->name('post.store');
+});
 
 require __DIR__.'/settings.php';

@@ -8,4 +8,14 @@ use Illuminate\Database\Eloquent\Model;
 class Post extends Model
 {
     use HasFactory;
+
+    protected $fillable = [
+        'title',
+        'category_id',
+        'content',
+        'image',
+        'user_id',
+        'slug',
+        'published_at',
+    ];
 }

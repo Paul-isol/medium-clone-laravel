@@ -10,8 +10,9 @@
         class="border-e border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
         <flux:sidebar.header>
             <flux:sidebar.brand name="Medium" :sidebar="true" href="{{ route('dashboard') }}" wire:navigate>
-                <x-slot name="logo" class="flex aspect-square size-8 items-center justify-center rounded-md bg-accent-content text-accent-foreground">
-                    <img src="medium-logo.webp" alt="Medium Logo">
+                <x-slot name="logo"
+                    class="flex aspect-square size-8 items-center justify-center rounded-md bg-accent-content text-accent-foreground">
+                    <img src="/medium-logo.webp" alt="Medium Logo">
                 </x-slot>
             </flux:sidebar.brand>
             <flux:sidebar.collapse class="lg:hidden" />
@@ -23,18 +24,46 @@
                     wire:navigate>
                     {{ __('Dashboard') }}
                 </flux:sidebar.item>
+                <flux:sidebar.item icon="plus" :href="route('post.create')" :current="request()->routeIs('post.create')"
+                    wire:navigate>
+                    {{ __('Create Post') }}
+                </flux:sidebar.item>
             </flux:sidebar.group>
             <flux:sidebar.group expandable heading="Categories" class="grid">
                 <flux:sidebar.item icon="computer-desktop" href="#">Technology</flux:sidebar.item>
                 <flux:sidebar.item icon="briefcase" href="#">Business</flux:sidebar.item>
                 <flux:sidebar.item icon="tv" href="#">Entertainment</flux:sidebar.item>
-                <flux:sidebar.item href="#"><div class="flex items-center gap-3"><flux:icon.heart-pulse class="size-4"/>Health</div></flux:sidebar.item>
-                <flux:sidebar.item href="#"><div class="flex items-center gap-3"><flux:icon.volleyball class="size-4"/>Sport</div></flux:sidebar.item>
-                <flux:sidebar.item href="#"><div class="flex items-center gap-3"><flux:icon.plane class="size-4"/>Travel</div></flux:sidebar.item>
-                <flux:sidebar.item href="#"><div class="flex items-center gap-3"><flux:icon.utensils class="size-4"/>Food</div></flux:sidebar.item>
-                <flux:sidebar.item href="#"><div class="flex items-center gap-3"><flux:icon.palette class="size-4"/>Fashion</div></flux:sidebar.item>
-                <flux:sidebar.item href="#"><div class="flex items-center gap-3"><flux:icon.sparkles class="size-4"/>Beauty</div></flux:sidebar.item>
-                <flux:sidebar.item href="#"><div class="flex items-center gap-3"><flux:icon.book-heart class="size-4"/>Lifestyle</div></flux:sidebar.item>
+                <flux:sidebar.item href="#">
+                    <div class="flex items-center gap-3"><flux:icon.heart-pulse class="size-4" />Health</div>
+                </flux:sidebar.item>
+                <flux:sidebar.item href="#">
+                    <div class="flex items-center gap-3">
+                        <flux:icon.volleyball class="size-4" />Sport
+                    </div>
+                </flux:sidebar.item>
+                <flux:sidebar.item href="#">
+                    <div class="flex items-center gap-3">
+                        <flux:icon.plane class="size-4" />Travel
+                    </div>
+                </flux:sidebar.item>
+                <flux:sidebar.item href="#">
+                    <div class="flex items-center gap-3">
+                        <flux:icon.utensils class="size-4" />Food
+                    </div>
+                </flux:sidebar.item>
+                <flux:sidebar.item href="#">
+                    <div class="flex items-center gap-3">
+                        <flux:icon.palette class="size-4" />Fashion
+                    </div>
+                </flux:sidebar.item>
+                <flux:sidebar.item href="#">
+                    <div class="flex items-center gap-3">
+                        <flux:icon.sparkles class="size-4" />Beauty
+                    </div>
+                </flux:sidebar.item>
+                <flux:sidebar.item href="#">
+                    <div class="flex items-center gap-3"><flux:icon.book-heart class="size-4" />Lifestyle</div>
+                </flux:sidebar.item>
             </flux:sidebar.group>
         </flux:sidebar.nav>
 
@@ -46,8 +75,7 @@
                 {{ __('Repository') }}
             </flux:sidebar.item>
 
-            <flux:sidebar.item icon="phone" href="mailto:isolpaul@gmail.com"
-                target="_blank">
+            <flux:sidebar.item icon="phone" href="mailto:isolpaul@gmail.com" target="_blank">
                 {{ __('Contact') }}
             </flux:sidebar.item>
         </flux:sidebar.nav>
